@@ -115,11 +115,14 @@ def test_autozoom_blurs_and_disables_the_manual_zoom_row(app_page):
         assert computed(app_page, selector, "pointerEvents") == "auto"
 
 
-def test_show_zoom_level_moves_the_map(app_page):
+def test_zoom_slider_updates_its_value_and_moves_the_map(app_page):
     app_page.click("#configure-button")
     app_page.uncheck("#AutoZoom")
-    app_page.fill("#zoom", "12")
+    app_page.locator("#zoom").evaluate(
+        "el => { el.value = 12; el.dispatchEvent(new Event('input', { bubbles: true })); }"
+    )
 
+    assert app_page.locator("#zoomValue").inner_text() == "12"
     app_page.click("#showZoomLevel")
 
     assert app_page.evaluate("__map.getZoom()") == 12
@@ -195,11 +198,11 @@ def test_a_drawn_rectangle_snaps_to_one_page_at_the_current_scale(app_page):
     width, height = getMetersFromCoordinates(
         bounds["north"], bounds["south"], bounds["east"], bounds["west"]
     )
-    scale = cfg.DEFAULT_CONFIG["scale"]
-    assert width == pytest.approx(cfg.DEFAULT_CONFIG["width"] * scale / 1000, rel=1e-6)
-    assert height == pytest.approx(
-        cfg.DEFAULT_CONFIG["height"] * scale / 1000, rel=1e-6
-    )
+    scale = int(cfg.DEFAULT_CONFIG["scale"])
+    page_width = int(cfg.DEFAULT_CONFIG["width"])
+    page_height = int(cfg.DEFAULT_CONFIG["height"])
+    assert width == pytest.approx(page_width * scale / 1000, rel=1e-6)
+    assert height == pytest.approx(page_height * scale / 1000, rel=1e-6)
 
 
 def test_portrait_swaps_the_page_dimensions(app_page):

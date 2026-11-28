@@ -63,6 +63,7 @@ def test_frontend_entry_point_is_a_module(page):
         "AutoZoom",
         "zoomLabel",
         "zoom",
+        "zoomValue",
         "showZoomLevel",
         "btn",
         "leftButton",
@@ -104,7 +105,12 @@ def test_configure_toggle_precedes_the_panel(page):
 
 def test_panel_fields_carry_the_python_defaults(page):
     assert page["scale"]["value"] == str(cfg.DEFAULT_CONFIG["scale"])
+    assert page["zoom"]["type"] == "range"
+    assert page["zoom"]["min"] == "1"
+    assert page["zoom"]["max"] == "19"
+    assert page["zoom"]["step"] == "1"
     assert page["zoom"]["value"] == str(cfg.DEFAULT_CONFIG["zoom"])
+    assert page["zoomValue"].text == str(cfg.DEFAULT_CONFIG["zoom"])
     assert ("checked" in page["AutoZoom"].attrs) is cfg.DEFAULT_CONFIG["autoZoom"]
 
 

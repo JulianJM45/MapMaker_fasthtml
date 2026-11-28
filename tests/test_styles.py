@@ -44,13 +44,23 @@ def test_panel_is_hidden_until_the_toggle_is_checked(styles):
 def test_autozoom_blurs_and_disables_the_manual_zoom_row(styles):
     rule = declarations_for(
         styles,
-        "#configuration-form:has(#AutoZoom:checked) :is(#zoomLabel, #zoom, #showZoomLevel)",
+        "#configuration-form:has(#AutoZoom:checked) :is(#zoomLabel, #zoom, #zoomValue, #showZoomLevel)",
     )
 
     assert rule["filter"] == "blur(2px)", "same blur the old JS applied"
     assert rule["pointer-events"] == "none", (
         "replaces the old `element.disabled = true`"
     )
+
+
+def test_zoom_slider_has_a_styled_value_badge(styles):
+    control = declarations_for(styles, ".zoom-control")
+    badge = declarations_for(styles, "#zoomValue")
+
+    assert control["display"] == "flex"
+    assert declarations_for(styles, ".zoom-slider")["accent-color"] == "var(--pill-format)"
+    assert badge["border-radius"] == "999px"
+    assert badge["font-weight"] == "700"
 
 
 def test_pill_tracks_the_checked_radio(styles):

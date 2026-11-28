@@ -93,10 +93,44 @@
 
 /* AutoZoom owns the zoom row: while it is on, the manual controls are blurred
    out and inert -- the same effect the old JS produced by hand. */
-#configuration-form:has(#AutoZoom:checked) :is(#zoomLabel, #zoom, #showZoomLevel) {
+#configuration-form:has(#AutoZoom:checked) :is(#zoomLabel, #zoom, #zoomValue, #showZoomLevel) {
   filter: blur(2px);
   pointer-events: none;
   user-select: none;
+}
+
+/* ---------- zoom level slider ---------- */
+.zoom-control {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 260px;
+}
+
+.zoom-slider {
+  flex: 1;
+  height: 6px;
+  margin: 10px 0;
+  border-radius: 999px;
+  accent-color: var(--pill-format);
+  cursor: pointer;
+}
+
+.zoom-slider:focus-visible {
+  outline: 2px solid var(--pill-format);
+  outline-offset: 4px;
+}
+
+#zoomValue {
+  display: inline-grid;
+  place-items: center;
+  min-width: 2.25em;
+  height: 2.25em;
+  border-radius: 999px;
+  background: var(--pill-format);
+  color: #fff;
+  font-weight: 700;
+  line-height: 1;
 }
 
 /* ---------- two-option pill toggles ---------- */
