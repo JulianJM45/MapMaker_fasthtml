@@ -198,11 +198,11 @@ def test_a_drawn_rectangle_snaps_to_one_page_at_the_current_scale(app_page):
     width, height = getMetersFromCoordinates(
         bounds["north"], bounds["south"], bounds["east"], bounds["west"]
     )
-    scale = cfg.DEFAULT_CONFIG["scale"]
-    assert width == pytest.approx(cfg.DEFAULT_CONFIG["width"] * scale / 1000, rel=1e-6)
-    assert height == pytest.approx(
-        cfg.DEFAULT_CONFIG["height"] * scale / 1000, rel=1e-6
-    )
+    scale = int(cfg.DEFAULT_CONFIG["scale"])
+    page_width = int(cfg.DEFAULT_CONFIG["width"])
+    page_height = int(cfg.DEFAULT_CONFIG["height"])
+    assert width == pytest.approx(page_width * scale / 1000, rel=1e-6)
+    assert height == pytest.approx(page_height * scale / 1000, rel=1e-6)
 
 
 def test_portrait_swaps_the_page_dimensions(app_page):
