@@ -26,12 +26,14 @@ def test_head_loads_every_asset_in_order(page):
         cfg.LEAFLET_DRAW_CSS,
         cfg.LEAFLET_GEOCODER_CSS,
         cfg.LOCAL_CSS,
+        cfg.LEAFLET_POLYLINE_MEASURE_CSS,
     ]
     for src in (
         cfg.LEAFLET_JS,
         cfg.LEAFLET_DRAW_JS,
         cfg.LEAFLET_GPX_JS,
         cfg.LEAFLET_GEOCODER_JS,
+        cfg.LEAFLET_POLYLINE_MEASURE_JS,
         cfg.SSE_JS,
     ):
         assert src in scripts
