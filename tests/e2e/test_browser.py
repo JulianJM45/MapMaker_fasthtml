@@ -115,11 +115,14 @@ def test_autozoom_blurs_and_disables_the_manual_zoom_row(app_page):
         assert computed(app_page, selector, "pointerEvents") == "auto"
 
 
-def test_show_zoom_level_moves_the_map(app_page):
+def test_zoom_slider_updates_its_value_and_moves_the_map(app_page):
     app_page.click("#configure-button")
     app_page.uncheck("#AutoZoom")
-    app_page.fill("#zoom", "12")
+    app_page.locator("#zoom").evaluate(
+        "el => { el.value = 12; el.dispatchEvent(new Event('input', { bubbles: true })); }"
+    )
 
+    assert app_page.locator("#zoomValue").inner_text() == "12"
     app_page.click("#showZoomLevel")
 
     assert app_page.evaluate("__map.getZoom()") == 12

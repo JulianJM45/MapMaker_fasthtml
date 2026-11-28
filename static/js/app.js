@@ -94,6 +94,10 @@ function main() {
   });
 
   // --- panel controls ------------------------------------------------------
+  on("zoom", "input", (event) => {
+    const value = byId("zoomValue");
+    if (value) value.textContent = event.target.value;
+  });
   on("showZoomLevel", "click", () => map.setZoom(config().zoom));
 
   on("gpxFileInput", "change", (e) => {
