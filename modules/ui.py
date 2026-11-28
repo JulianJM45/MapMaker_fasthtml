@@ -25,10 +25,12 @@ def headers():
         Link(rel="stylesheet", href=cfg.LEAFLET_DRAW_CSS),
         Link(rel="stylesheet", href=cfg.LEAFLET_GEOCODER_CSS),
         Link(rel="stylesheet", href=cfg.LOCAL_CSS),
+        Link(rel="stylesheet", href=cfg.LEAFLET_POLYLINE_MEASURE_CSS),
         Script(src=cfg.LEAFLET_JS),
         Script(src=cfg.LEAFLET_DRAW_JS),
         Script(src=cfg.LEAFLET_GPX_JS),
         Script(src=cfg.LEAFLET_GEOCODER_JS),
+        Script(src=cfg.LEAFLET_POLYLINE_MEASURE_JS),
         Script(src=cfg.SSE_JS),
     )
 

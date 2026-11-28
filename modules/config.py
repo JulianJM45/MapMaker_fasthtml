@@ -11,6 +11,7 @@ LEAFLET_DRAW_CSS = "https://unpkg.com/leaflet-draw@1.0.4/dist/leaflet.draw.css"
 LEAFLET_GEOCODER_CSS = (
     "https://unpkg.com/leaflet-control-geocoder@1.13.0/dist/Control.Geocoder.css"
 )
+LEAFLET_POLYLINE_MEASURE_CSS = "https://ppete2.github.io/Leaflet.PolylineMeasure/Leaflet.PolylineMeasure.css"
 
 LEAFLET_JS = "https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
 LEAFLET_DRAW_JS = "https://unpkg.com/leaflet-draw@1.0.4/dist/leaflet.draw.js"
@@ -18,6 +19,7 @@ LEAFLET_GPX_JS = "https://cdnjs.cloudflare.com/ajax/libs/leaflet-gpx/1.5.1/gpx.m
 LEAFLET_GEOCODER_JS = (
     "https://unpkg.com/leaflet-control-geocoder@1.13.0/dist/Control.Geocoder.js"
 )
+LEAFLET_POLYLINE_MEASURE_JS = "https://ppete2.github.io/Leaflet.PolylineMeasure/Leaflet.PolylineMeasure.js"
 SSE_JS = "https://unpkg.com/htmx-ext-sse@2.2.1/sse.js"
 
 # --- Local assets -------------------------------------------------------------

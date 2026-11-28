@@ -39,6 +39,14 @@ function main() {
   const config = () => readConfig(settings.defaults);
 
   const map = L.map("map").setView(settings.mapStart.center, settings.mapStart.zoom);
+
+  L.control.polylineMeasure({
+    position: "bottomleft",
+    showBearings: true,
+    clearMeasurementsOnStop: false,
+    showClearControl: true,
+  }).addTo(map);
+
   const { slopeLayer, activeUrl } = addTileLayers(map, settings);
   addSlopeLegend(map, settings);
   addBiwakLayer(map, settings.biwak);
